@@ -1,12 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MeteoDenik</string>
-    <string name="title_activity_detail_mesta">DetailMestaActivity</string>
-
+    <string name="app_name">MeteoDeník</string>
+    <string name="title_activity_detail_mesta">Detail města</string>
+    <string name="seznam_titulek">Moje města</string>
+    <string name="seznam_titulek_pocet">Moje města — %1$s</string>
+    <string name="mesto_polozka">%1$s — %2$.1f °C</string>
     <string name="otevri_detail">Otevřít detail</string>
     <string name="mesto_nezname">Neznámé město</string>
     <string name="sdilet_zaznam">Sdílet záznam</string>
     <string name="sdileny_text">%1$s: %2$.1f °C — zapsáno v MeteoDeníku</string>
+    <string name="sdileny_text_bez_teploty">%1$s: teplota není k dispozici — zapsáno v MeteoDeníku</string>
     <string name="teplota_format">%1$.1f °C</string>
     <string name="teplota_chybi">Teplota není k dispozici</string>
+    <string name="detail_souhrn">%1$s má právě %2$.1f °C</string>
     <string name="poslat_zpravu">Zapsat záznam</string>
+    <string name="zaznam_prijat">Záznam přijat: %1$s</string>
+
+    <!-- Všechny čtyři české tvary jsou součástí zadání 6.1. -->
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d záznam</item>
+        <item quantity="few">%1$d záznamy</item>
+        <item quantity="many">%1$d záznamu</item>
+        <item quantity="other">%1$d záznamů</item>
+    </plurals>
+
+    <string name="poloha_titulek">Moje poloha</string>
+    <string name="poloha_nevyzadana">Přibližnou polohu můžete povolit dobrovolně.</string>
+    <string name="poloha_zjistit">Zjistit moji polohu</string>
+    <string name="poloha_odmitnuta">Přístup k poloze byl zamítnut. Můžete to zkusit znovu.</string>
+    <string name="poloha_vysvetleni">MeteoDeník použije přibližnou polohu k určení oblasti, ve které jste, aby vám později mohl nabídnout místní počasí. Přesnou polohu nepotřebuje a města si můžete dál vybírat ručně.</string>
+    <string name="poloha_pokracovat">Pokračovat k povolení</string>
+    <string name="poloha_bez_opravneni">Poloha byla opakovaně zamítnuta. Aplikace funguje dál bez ní: město vyberte ručně. Pokud chcete polohu povolit, otevřete Nastavení.</string>
+    <string name="otevrit_nastaveni">Otevřít nastavení</string>
+    <string name="poloha_povolena">Poloha je povolena</string>
+    <string name="poloha_souradnice">Jste na %1$.4f, %2$.4f</string>
+    <string name="poloha_nedostupna">Poslední známá poloha zatím není dostupná. V emulátoru zkuste nastavit polohu a obnovit ji.</string>
+    <string name="poloha_obnovit">Obnovit polohu</string>
 </resources>

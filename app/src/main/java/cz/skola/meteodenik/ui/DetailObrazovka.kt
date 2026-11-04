@@ -3,6 +3,7 @@ package cz.skola.meteodenik.ui
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.util.Log
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -20,27 +21,22 @@ import cz.skola.meteodenik.R
 fun DetailObrazovka(mesto: String, teplota: Double) {
     Scaffold { insety ->
         Column(
-            modifier = Modifier
-                .padding(insety)
-                .padding(16.dp)
+            modifier = Modifier.padding(insety).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
                 text = mesto,
                 style = MaterialTheme.typography.headlineMedium
             )
 
-            Text(
-                text = if (teplota.isNaN()) {
-                    stringResource(R.string.teplota_chybi)
-                } else {
-                    stringResource(R.string.teplota_format, teplota)
-                }
-            )
+            if (teplota.isNaN()) {
+                Text(stringResource(R.string.teplota_chybi))
+            } else {
+                // Cvičení 6.1: jeden přeložitelný text se dvěma číslovanými parametry.
+                Text(stringResource(R.string.detail_souhrn, mesto, teplota))
+            }
 
-            SdiletTlacitko(
-                mesto = mesto,
-                teplota = teplota
-            )
+            SdiletTlacitko(mesto = mesto, teplota = teplota)
         }
     }
 }
@@ -48,33 +44,23 @@ fun DetailObrazovka(mesto: String, teplota: Double) {
 @Composable
 fun SdiletTlacitko(mesto: String, teplota: Double) {
     val context = LocalContext.current
-
     val textKeSdileni = if (teplota.isNaN()) {
-        "$mesto: ${stringResource(R.string.teplota_chybi)}"
+        stringResource(R.string.sdileny_text_bez_teploty, mesto)
     } else {
         stringResource(R.string.sdileny_text, mesto, teplota)
     }
 
-    Button(
-        onClick = {
-            val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, textKeSdileni)
-            }
-
-            try {
-                context.startActivity(
-                    Intent.createChooser(sendIntent, null)
-                )
-            } catch (e: ActivityNotFoundException) {
-                Log.w(
-                    "DetailMestaActivity",
-                    "DetailMestaActivity Není dostupná aplikace pro sdílení textu",
-                    e
-                )
-            }
+    Button(onClick = {
+        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, textKeSdileni)
         }
-    ) {
-        Text(text = stringResource(R.string.sdilet_zaznam))
+        try {
+            context.startActivity(Intent.createChooser(sendIntent, null))
+        } catch (e: ActivityNotFoundException) {
+            Log.w("DetailMestaActivity", "Není dostupná aplikace pro sdílení textu", e)
+        }
+    }) {
+        Text(stringResource(R.string.sdilet_zaznam))
     }
 }

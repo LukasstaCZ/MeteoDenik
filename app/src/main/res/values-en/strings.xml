@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weather Diary</string>
+    <string name="title_activity_detail_mesta">City details</string>
+    <string name="seznam_titulek">My cities</string>
+    <string name="seznam_titulek_pocet">My cities — %1$s</string>
+    <string name="mesto_polozka">%1$s — %2$.1f °C</string>
+    <string name="otevri_detail">Open details</string>
+    <string name="mesto_nezname">Unknown city</string>
+    <string name="sdilet_zaznam">Share record</string>
+    <string name="sdileny_text">%1$s: %2$.1f °C — saved in Weather Diary</string>
+    <string name="sdileny_text_bez_teploty">%1$s: temperature unavailable — saved in Weather Diary</string>
+    <string name="teplota_format">%1$.1f °C</string>
+    <string name="teplota_chybi">Temperature unavailable</string>
+    <string name="detail_souhrn">%1$s currently has %2$.1f °C</string>
+    <string name="poslat_zpravu">Add record</string>
+    <string name="zaznam_prijat">Record received: %1$s</string>
+
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d record</item>
+        <item quantity="other">%1$d records</item>
+    </plurals>
+
+    <string name="poloha_titulek">My location</string>
+    <string name="poloha_nevyzadana">You can optionally allow access to your approximate location.</string>
+    <string name="poloha_zjistit">Find my location</string>
+    <string name="poloha_odmitnuta">Location access was denied. You can try again.</string>
+    <string name="poloha_vysvetleni">Weather Diary uses your approximate location to identify the area you are in, so it can offer local weather in the future. Your precise location is not needed, and you can still choose a city manually.</string>
+    <string name="poloha_pokracovat">Continue to permission request</string>
+    <string name="poloha_bez_opravneni">Location access was denied repeatedly. The rest of the app still works: choose a city manually. To allow location access, open Settings.</string>
+    <string name="otevrit_nastaveni">Open settings</string>
+    <string name="poloha_povolena">Location permission granted</string>
+    <string name="poloha_souradnice">You are at %1$.4f, %2$.4f</string>
+    <string name="poloha_nedostupna">No last known location is available yet. Try setting a location in the emulator and refresh.</string>
+    <string name="poloha_obnovit">Refresh location</string>
+</resources>
