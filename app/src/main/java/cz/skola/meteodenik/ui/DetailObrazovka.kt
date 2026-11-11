@@ -32,7 +32,7 @@ fun DetailObrazovka(mesto: String, teplota: Double) {
             if (teplota.isNaN()) {
                 Text(stringResource(R.string.teplota_chybi))
             } else {
-                // Cvičení 6.1: jeden přeložitelný text se dvěma číslovanými parametry.
+                // 6. souhrn města a teploty
                 Text(stringResource(R.string.detail_souhrn, mesto, teplota))
             }
 

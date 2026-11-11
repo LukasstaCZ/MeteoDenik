@@ -2,10 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Lekce 06: přibližná poloha (povolení ještě získáme až za běhu). -->
+    <!-- 6. přibližná poloha -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
-    <!-- GPS není pro MeteoDeník podmínkou; použijeme síťového poskytovatele. -->
+    <!-- 6. gps není nutná -->
     <uses-feature
         android:name="android.hardware.location.gps"
         android:required="false" />

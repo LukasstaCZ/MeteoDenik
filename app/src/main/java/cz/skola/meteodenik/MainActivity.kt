@@ -1,5 +1,6 @@
 package cz.skola.meteodenik
 
+import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
 import android.util.Log
@@ -7,26 +8,18 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.ui.Modifier
 import androidx.core.content.ContextCompat
-import cz.skola.meteodenik.ui.SeznamMestObrazovka
+import cz.skola.meteodenik.ui.MestaObrazovka
 import cz.skola.meteodenik.ui.theme.MeteoDenikTheme
 
 private const val TAG = "Cyklus"
 
 class MainActivity : ComponentActivity() {
 
-    // Původní BroadcastReceiver z lekce 05 zůstává zachovaný.
+    // 5. zachytí uložený záznam
     private val zaznamReceiver = ZaznamUlozenReceiver { mesto ->
         Log.d(TAG, "MainActivity dostala zprávu o uložení: $mesto")
-        Toast.makeText(
-            this,
-            getString(R.string.zaznam_prijat, mesto),
-            Toast.LENGTH_SHORT
-        ).show()
+        Toast.makeText(this, getString(R.string.zaznam_prijat, mesto), Toast.LENGTH_SHORT).show()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,10 +29,26 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             MeteoDenikTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    // Dřívější HlavniObrazovka a SeznamMestObrazovka jsou sjednocené.
-                    SeznamMestObrazovka(modifier = Modifier.padding(innerPadding))
-                }
+                MestaObrazovka(
+                    // 5. otevře detail města
+                    onOtevritMesto = { mesto ->
+                        val zamer = Intent(this, DetailMestaActivity::class.java).apply {
+                            putExtra(DetailMestaActivity.EXTRA_MESTO, mesto.nazev)
+                            mesto.teplotaC?.let {
+                                putExtra(DetailMestaActivity.EXTRA_TEPLOTA, it)
+                            }
+                        }
+                        startActivity(zamer)
+                    },
+                    // 5. odešle zprávu o záznamu
+                    onZapsatZaznam = { mesto ->
+                        val zamer = Intent(ZaznamUlozenReceiver.ACTION_ZAZNAM_ULOZEN).apply {
+                            setPackage(packageName)
+                            putExtra(ZaznamUlozenReceiver.EXTRA_MESTO, mesto.nazev)
+                        }
+                        sendBroadcast(zamer)
+                    }
+                )
             }
         }
     }

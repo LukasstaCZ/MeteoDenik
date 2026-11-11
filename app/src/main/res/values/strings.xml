@@ -16,7 +16,7 @@
     <string name="poslat_zpravu">Zapsat záznam</string>
     <string name="zaznam_prijat">Záznam přijat: %1$s</string>
 
-    <!-- Všechny čtyři české tvary jsou součástí zadání 6.1. -->
+    <!-- 6. počet záznamů -->
     <plurals name="pocet_zaznamu">
         <item quantity="one">%1$d záznam</item>
         <item quantity="few">%1$d záznamy</item>
@@ -36,4 +36,27 @@
     <string name="poloha_souradnice">Jste na %1$.4f, %2$.4f</string>
     <string name="poloha_nedostupna">Poslední známá poloha zatím není dostupná. V emulátoru zkuste nastavit polohu a obnovit ji.</string>
     <string name="poloha_obnovit">Obnovit polohu</string>
+
+    <!-- 7. seznam a vizitka -->
+    <string name="mesta_titulek">Moje města</string>
+    <string name="mesto_pole_label">Název města</string>
+    <string name="mesto_pridat">Přidat</string>
+    <string name="mesto_teplota">%1$.1f °C</string>
+    <string name="mesta_prazdno">Zatím tu není žádné město. Přidejte první.</string>
+    <string name="mesto_duplikat">Toto město už v seznamu je.</string>
+    <string name="mesto_smazat_popis">Smazat město %1$s</string>
+    <string name="mesto_smazat">Smazat</string>
+    <string name="vizitka_email_popis">E-mail: %1$s</string>
+    <string name="vizitka_avatar_popis">Profilová fotografie: %1$s</string>
+    <string name="vizitka_sekce_titulek">Ukázka vizitkové karty (cvičení 7.1)</string>
+    <string name="vizitka_ukazka_jmeno">Alex Novák</string>
+    <string name="vizitka_ukazka_obor">Softwarové inženýrství – 2. ročník</string>
+    <string name="vizitka_ukazka_email">alex@example.com</string>
+
+    <plurals name="mesta_pocet">
+        <item quantity="one">%1$d město</item>
+        <item quantity="few">%1$d města</item>
+        <item quantity="many">%1$d města</item>
+        <item quantity="other">%1$d měst</item>
+    </plurals>
 </resources>

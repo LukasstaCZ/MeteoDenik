@@ -42,25 +42,21 @@ private const val OPRAVNENI_POLOHA = Manifest.permission.ACCESS_COARSE_LOCATION
 
 enum class StavOpravneni { NEZNAMY, ODMITNUTO, ODMITNUTO_NATRVALO, UDELENO }
 
-/**
- * Vrátí poslední známou *přibližnou* polohu, pokud ji má systém k dispozici.
- * Žádná nová závislost na Google Play services, přesně podle cvičení 6.2.
- */
+// 6. načte poslední známou polohu
 private fun nactiPosledniPolohu(context: Context): Pair<Double, Double>? {
-    // Kontrola před KAŽDÝM čtením LocationManager (ani při již uděleném oprávnění
-    // se nespoléháme na to, že ho uživatel mezitím neodebral v Nastavení).
+    // 6. nejdřív ověří oprávnění
     if (ContextCompat.checkSelfPermission(context, OPRAVNENI_POLOHA)
         != PackageManager.PERMISSION_GRANTED
     ) return null
 
     return try {
         val manager = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
-        val poloha = manager?.getLastKnownLocation(LocationManager.GPS_PROVIDER)
+        val poloha = manager?.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
         poloha?.let { it.latitude to it.longitude }
     } catch (_: SecurityException) {
         null
     } catch (_: IllegalArgumentException) {
-        // Na některých zařízeních nemusí být NETWORK_PROVIDER dostupný.
+        // 6. poloha nemusí být dostupná
         null
     }
 }
@@ -84,7 +80,7 @@ fun PolohaKarta(
     var zobrazitVysvetleni by remember { mutableStateOf(false) }
     var souradnice by remember { mutableStateOf<Pair<Double, Double>?>(null) }
 
-    // Spouštěč vzniká v těle composable, nikoli v onClick (koncept 2 z lekce).
+    // 6. připraví žádost o polohu
     val spoustec = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { povoleno ->
@@ -97,19 +93,17 @@ fun PolohaKarta(
         }
         if (povoleno) aktualniOnPolohaPovolena()
         else souradnice = null
-        // Trvalé odmítnutí vyhodnocujeme až ZDE po odpovědi uživatele,
-        // nikoli při startu (kdy rationale také vrací false).
+        // 6. stav se určí po odpovědi
     }
 
-    // Když je oprávnění uděleno, přečteme poslední známou polohu.
-    // Funguje i v případě, že už bylo povoleno před spuštěním aplikace.
+    // 6. po povolení načte polohu
     LaunchedEffect(stav) {
         if (stav == StavOpravneni.UDELENO) {
             souradnice = nactiPosledniPolohu(context)
         }
     }
 
-    // Po návratu z Nastavení může být oprávnění nově povoleno nebo odebráno.
+    // 6. po návratu zkontroluje oprávnění
     val lifecycle = (activity as? LifecycleOwner)?.lifecycle
     DisposableEffect(lifecycle, context) {
         val pozorovatel = LifecycleEventObserver { _, udalost ->
