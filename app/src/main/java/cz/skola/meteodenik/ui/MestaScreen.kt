@@ -1,9 +1,13 @@
 package cz.skola.meteodenik.ui
 
 import android.content.res.Configuration
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -45,6 +49,12 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.PreviewFontScale
+import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import cz.skola.meteodenik.R
 import cz.skola.meteodenik.model.Mesto
@@ -107,6 +117,15 @@ fun MestaObrazovka(
                 obor = stringResource(R.string.vizitka_ukazka_obor),
                 email = stringResource(R.string.vizitka_ukazka_email),
                 modifier = Modifier.fillMaxWidth()
+            )
+            // 7. karta s textem přes obrázek
+            Text(
+                text = stringResource(R.string.mesto_obrazek_sekce),
+                style = MaterialTheme.typography.titleMedium
+            )
+            MestoObrazkovaKarta(
+                mesto = Mesto(4, "Zlín", 21.4),
+                modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth()
             )
         }
     )
@@ -174,28 +193,49 @@ fun PridatMestoRadek(
     onPridat: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        // 7. tlačítko zůstane nahoře
-        verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        OutlinedTextField(
-            value = nazev,
-            onValueChange = onNazevChange,
-            label = { Text(stringResource(R.string.mesto_pole_label)) },
-            singleLine = true,
-            isError = jeChyba,
-            supportingText = if (jeChyba) {
-                { Text(stringResource(R.string.mesto_duplikat)) }
-            } else null,
-            modifier = Modifier.weight(1f)
-        )
-        Button(
-            onClick = onPridat,
-            enabled = nazev.isNotBlank()
-        ) {
-            Text(stringResource(R.string.mesto_pridat))
+    // 7. na úzkém displeji jde tlačítko pod pole
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val sloupec = maxWidth < 440.dp || LocalDensity.current.fontScale >= 1.5f
+        val pole: @Composable (Modifier) -> Unit = { poleModifier ->
+            OutlinedTextField(
+                value = nazev,
+                onValueChange = onNazevChange,
+                label = { Text(stringResource(R.string.mesto_pole_label)) },
+                singleLine = true,
+                isError = jeChyba,
+                supportingText = if (jeChyba) {
+                    { Text(stringResource(R.string.mesto_duplikat)) }
+                } else null,
+                modifier = poleModifier
+            )
+        }
+        val tlacitko: @Composable (Modifier) -> Unit = { tlacitkoModifier ->
+            Button(
+                onClick = onPridat,
+                enabled = nazev.isNotBlank(),
+                modifier = tlacitkoModifier.heightIn(min = 48.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.mesto_pridat),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+        if (sloupec) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                pole(Modifier.fillMaxWidth())
+                tlacitko(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Top,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                pole(Modifier.weight(1f))
+                tlacitko(Modifier.widthIn(min = 96.dp))
+            }
         }
     }
 }
@@ -212,6 +252,7 @@ fun MestaSeznam(
 ) {
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 16.dp)
     ) {
@@ -228,20 +269,24 @@ fun MestaSeznam(
             MestoKarta(
                 mesto = mesto,
                 onOtevrit = { onOtevritMesto(mesto) },
-                onSmazat = { onSmazatMesto(mesto.id) }
+                onSmazat = { onSmazatMesto(mesto.id) },
+                modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth()
             )
         }
         item(key = "zaznam") {
             Button(
                 onClick = onZapsatZaznam,
                 enabled = mesta.isNotEmpty(),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth()
             ) {
                 Text(stringResource(R.string.poslat_zpravu))
             }
         }
         item(key = "dalsi") {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(
+                modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 dalsiObsah()
             }
         }
@@ -342,24 +387,52 @@ private fun MestoKartaTmavaPreview() {
     }
 }
 
-@Preview(name = "Seznam – světlý", showBackground = true, locale = "cs")
+// 7. natvrdo zvolené barvy by v noci nešly číst, používáme barvy tématu
+@PreviewLightDark
 @Composable
-private fun MestaSvetlaPreview() {
+private fun MestaSvetlaTmavaPreview() {
     MeteoDenikTheme(dynamicColor = false) {
         MestaPreviewObsah(mesta = ukazkovaMesta)
     }
 }
 
-@Preview(
-    name = "Seznam – tmavý",
-    showBackground = true,
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    locale = "cs"
-)
+// 7. velké písmo by tlačilo na pole, tlačítko se přesouvá pod něj
+@PreviewFontScale
 @Composable
-private fun MestaTmavaPreview() {
-    MeteoDenikTheme(darkTheme = true, dynamicColor = false) {
+private fun MestaVelkePismoPreview() {
+    MeteoDenikTheme(dynamicColor = false) {
         MestaPreviewObsah(mesta = ukazkovaMesta)
+    }
+}
+
+// 7. na tabletu by byly karty moc široké, omezené na 600 dp
+@PreviewScreenSizes
+@Composable
+private fun MestaVelikostiDisplejePreview() {
+    MeteoDenikTheme(dynamicColor = false) {
+        MestaPreviewObsah(mesta = ukazkovaMesta)
+    }
+}
+
+// 7. krátký název, dlouhý název a chybějící teplota
+class MestaParametryPreview : PreviewParameterProvider<Mesto> {
+    override val values: Sequence<Mesto> = sequenceOf(
+        Mesto(1, "Zlín", 21.4),
+        Mesto(2, "Uherský Ostroh nad Moravou u Uherského Hradiště", 18.2),
+        Mesto(3, "Brno", null)
+    )
+}
+
+@Preview(name = "7.4 – druhy měst", locale = "cs", showBackground = true)
+@Composable
+private fun MestoParametrPreview(@PreviewParameter(MestaParametryPreview::class) mesto: Mesto) {
+    MeteoDenikTheme(dynamicColor = false) {
+        MestoKarta(
+            mesto = mesto,
+            onOtevrit = {},
+            onSmazat = {},
+            modifier = Modifier.padding(16.dp)
+        )
     }
 }
 

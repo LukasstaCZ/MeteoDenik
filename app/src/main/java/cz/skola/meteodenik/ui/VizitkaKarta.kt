@@ -1,5 +1,3 @@
-@file:Suppress("SpellCheckingInspection")
-
 package cz.skola.meteodenik.ui
 
 import android.content.res.Configuration

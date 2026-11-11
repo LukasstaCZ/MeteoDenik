@@ -59,4 +59,21 @@
         <item quantity="many">%1$d města</item>
         <item quantity="other">%1$d měst</item>
     </plurals>
+
+    <!-- 7. bonusové obrazovky -->
+    <string name="mesto_obrazek_sekce">Město na obrázku</string>
+    <string name="detail_aktualni_teplota">Aktuální teplota</string>
+    <string name="detail_podrobnosti">Další údaje</string>
+    <string name="detail_vlhkost">Vlhkost</string>
+    <string name="detail_vitr">Vítr</string>
+    <string name="detail_tlak">Tlak</string>
+    <string name="detail_procenta">%1$d %%</string>
+    <string name="detail_kmh">%1$.1f km/h</string>
+    <string name="detail_hpa">%1$d hPa</string>
+    <string name="detail_neznamo">Neznámé</string>
+    <string name="detail_hodinova_predpoved">Hodinová předpověď</string>
+    <string name="detail_hodina">%1$02d:00</string>
+    <string name="detail_bez_predpovedi">Předpověď není k dispozici</string>
+    <string name="debug_pocet_mest">Počet měst: %1$d</string>
+    <string name="debug_teplota_pozdeji">Teplotu doplníme v lekci 11</string>
 </resources>

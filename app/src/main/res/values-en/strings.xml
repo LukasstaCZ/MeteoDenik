@@ -54,4 +54,21 @@
         <item quantity="one">%1$d city</item>
         <item quantity="other">%1$d cities</item>
     </plurals>
+
+    <!-- 7. bonus screens -->
+    <string name="mesto_obrazek_sekce">City picture</string>
+    <string name="detail_aktualni_teplota">Current temperature</string>
+    <string name="detail_podrobnosti">Weather details</string>
+    <string name="detail_vlhkost">Humidity</string>
+    <string name="detail_vitr">Wind</string>
+    <string name="detail_tlak">Pressure</string>
+    <string name="detail_procenta">%1$d %%</string>
+    <string name="detail_kmh">%1$.1f km/h</string>
+    <string name="detail_hpa">%1$d hPa</string>
+    <string name="detail_neznamo">Unknown</string>
+    <string name="detail_hodinova_predpoved">Hourly forecast</string>
+    <string name="detail_hodina">%1$02d:00</string>
+    <string name="detail_bez_predpovedi">No forecast available</string>
+    <string name="debug_pocet_mest">Cities: %1$d</string>
+    <string name="debug_teplota_pozdeji">Temperatures will be added in lesson 11</string>
 </resources>
