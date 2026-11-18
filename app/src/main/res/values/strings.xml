@@ -76,4 +76,26 @@
     <string name="detail_bez_predpovedi">Předpověď není k dispozici</string>
     <string name="debug_pocet_mest">Počet měst: %1$d</string>
     <string name="debug_teplota_pozdeji">Teplotu doplníme v lekci 11</string>
+
+    <!-- 8. stav, navigace a formulář -->
+    <string name="zpet">Zpět</string>
+    <string name="mesta_chyba_simulovana">Nepodařilo se načíst města (simulovaná chyba)</string>
+    <string name="mesta_zkusit_znovu">Zkusit znovu</string>
+    <string name="mesta_simulovat_chybu">Simulovat chybu</string>
+    <string name="mesta_formular">Nový záznam</string>
+    <string name="detail_mesto_nenalezeno">Město s tímto ID neexistuje</string>
+    <string name="teplota_fahrenheit">%1$.1f °F</string>
+    <string name="nastaveni_titulek">Nastavení</string>
+    <string name="nastaveni_jednotky">Jednotky teploty</string>
+    <string name="jednotka_c">Stupně Celsia (°C)</string>
+    <string name="jednotka_f">Stupně Fahrenheita (°F)</string>
+    <string name="pridani_titulek">Přidat město</string>
+    <string name="pridani_poznamka">Poznámka</string>
+    <string name="pridani_teplota">Teplota ve °C (nepovinné)</string>
+    <string name="pridani_spatna_teplota">Zadejte platnou teplotu</string>
+    <string name="pridani_ulozit">Uložit město</string>
+    <string name="debug_pocet_detailu">Otevřeno detailů: %1$d</string>
+    <string name="debug_nacist">Načíst</string>
+    <string name="debug_vymazat">Vymazat</string>
+    <string name="debug_detail_id">Detail města ID: %1$d</string>
 </resources>

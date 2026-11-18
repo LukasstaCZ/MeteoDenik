@@ -71,4 +71,26 @@
     <string name="detail_bez_predpovedi">No forecast available</string>
     <string name="debug_pocet_mest">Cities: %1$d</string>
     <string name="debug_teplota_pozdeji">Temperatures will be added in lesson 11</string>
+
+    <!-- 8. stav, navigace a formulář -->
+    <string name="zpet">Back</string>
+    <string name="mesta_chyba_simulovana">Unable to load cities (simulated error)</string>
+    <string name="mesta_zkusit_znovu">Try again</string>
+    <string name="mesta_simulovat_chybu">Simulate error</string>
+    <string name="mesta_formular">New entry</string>
+    <string name="detail_mesto_nenalezeno">No city found for this ID</string>
+    <string name="teplota_fahrenheit">%1$.1f °F</string>
+    <string name="nastaveni_titulek">Settings</string>
+    <string name="nastaveni_jednotky">Temperature units</string>
+    <string name="jednotka_c">Celsius (°C)</string>
+    <string name="jednotka_f">Fahrenheit (°F)</string>
+    <string name="pridani_titulek">Add city</string>
+    <string name="pridani_poznamka">Note</string>
+    <string name="pridani_teplota">Temperature in °C (optional)</string>
+    <string name="pridani_spatna_teplota">Enter a valid temperature</string>
+    <string name="pridani_ulozit">Save city</string>
+    <string name="debug_pocet_detailu">Opened details: %1$d</string>
+    <string name="debug_nacist">Load</string>
+    <string name="debug_vymazat">Clear</string>
+    <string name="debug_detail_id">City detail ID: %1$d</string>
 </resources>

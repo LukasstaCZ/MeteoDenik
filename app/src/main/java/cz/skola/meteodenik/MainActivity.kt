@@ -9,13 +9,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.content.ContextCompat
-import cz.skola.meteodenik.ui.MestaObrazovka
+import cz.skola.meteodenik.navigace.MeteoDenikNavHost
 import cz.skola.meteodenik.ui.theme.MeteoDenikTheme
 
 private const val TAG = "Cyklus"
 
 class MainActivity : ComponentActivity() {
-
     // 5. zachytí uložený záznam
     private val zaznamReceiver = ZaznamUlozenReceiver { mesto ->
         Log.d(TAG, "MainActivity dostala zprávu o uložení: $mesto")
@@ -26,29 +25,16 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         Log.d(TAG, "MainActivity onCreate")
         enableEdgeToEdge()
-
         setContent {
             MeteoDenikTheme {
-                MestaObrazovka(
-                    // 5. otevře detail města
-                    onOtevritMesto = { mesto ->
-                        val zamer = Intent(this, DetailMestaActivity::class.java).apply {
-                            putExtra(DetailMestaActivity.EXTRA_MESTO, mesto.nazev)
-                            mesto.teplotaC?.let {
-                                putExtra(DetailMestaActivity.EXTRA_TEPLOTA, it)
-                            }
-                        }
-                        startActivity(zamer)
-                    },
-                    // 5. odešle zprávu o záznamu
-                    onZapsatZaznam = { mesto ->
-                        val zamer = Intent(ZaznamUlozenReceiver.ACTION_ZAZNAM_ULOZEN).apply {
-                            setPackage(packageName)
-                            putExtra(ZaznamUlozenReceiver.EXTRA_MESTO, mesto.nazev)
-                        }
-                        sendBroadcast(zamer)
+                // 8. jedna aktivita pro všechny obrazovky
+                MeteoDenikNavHost(onZapsatZaznam = { mesto ->
+                    val zamer = Intent(ZaznamUlozenReceiver.ACTION_ZAZNAM_ULOZEN).apply {
+                        setPackage(packageName)
+                        putExtra(ZaznamUlozenReceiver.EXTRA_MESTO, mesto.nazev)
                     }
-                )
+                    sendBroadcast(zamer)
+                })
             }
         }
     }

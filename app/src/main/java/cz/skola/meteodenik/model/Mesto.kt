@@ -1,8 +1,9 @@
 package cz.skola.meteodenik.model
 
-// 7. každé město má své id
+// 8. údaje jednoho města
 data class Mesto(
     val id: Int,
     val nazev: String,
-    val teplotaC: Double?
+    val teplotaC: Double?,
+    val poznamka: String? = null
 )

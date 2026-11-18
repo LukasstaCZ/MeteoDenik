@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cz.skola.meteodenik.R
+import cz.skola.meteodenik.data.Jednotka
 import cz.skola.meteodenik.ui.theme.MeteoDenikTheme
 
 data class HodinovaPredpoved(val hodina: Int, val teplotaC: Double)
@@ -35,7 +36,8 @@ fun MestoDetailObsah(
     vitrKmh: Double?,
     tlakHpa: Int?,
     predpoved: List<HodinovaPredpoved>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    jednotka: Jednotka = Jednotka.CELSIUS
 ) {
     Column(
         modifier = modifier
@@ -59,8 +61,7 @@ fun MestoDetailObsah(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                text = teplotaC?.let { stringResource(R.string.mesto_teplota, it) }
-                    ?: stringResource(R.string.teplota_chybi),
+                text = teplotaText(teplotaC, jednotka),
                 style = MaterialTheme.typography.displayLarge
             )
         }
@@ -113,7 +114,7 @@ fun MestoDetailObsah(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = stringResource(R.string.mesto_teplota, zaznam.teplotaC),
+                                text = teplotaText(zaznam.teplotaC, jednotka),
                                 style = MaterialTheme.typography.titleMedium
                             )
                         }
