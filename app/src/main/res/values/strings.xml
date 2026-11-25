@@ -1,3 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MeteoDenik</string>
+    <string name="app_name">MeteoDeník</string>
+    <string name="title_activity_detail_mesta">Detail města</string>
+    <string name="seznam_titulek">Moje města</string>
+    <string name="seznam_titulek_pocet">Moje města — %1$s</string>
+    <string name="mesto_polozka">%1$s — %2$.1f °C</string>
+    <string name="otevri_detail">Otevřít detail</string>
+    <string name="mesto_nezname">Neznámé město</string>
+    <string name="sdilet_zaznam">Sdílet záznam</string>
+    <string name="sdileny_text">%1$s: %2$.1f °C — zapsáno v MeteoDeníku</string>
+    <string name="sdileny_text_bez_teploty">%1$s: teplota není k dispozici — zapsáno v MeteoDeníku</string>
+    <string name="teplota_format">%1$.1f °C</string>
+    <string name="teplota_chybi">Teplota není k dispozici</string>
+    <string name="detail_souhrn">%1$s má právě %2$.1f °C</string>
+    <string name="poslat_zpravu">Zapsat záznam</string>
+    <string name="zaznam_prijat">Záznam přijat: %1$s</string>
+
+    <!-- 6. počet záznamů -->
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d záznam</item>
+        <item quantity="few">%1$d záznamy</item>
+        <item quantity="many">%1$d záznamu</item>
+        <item quantity="other">%1$d záznamů</item>
+    </plurals>
+
+    <string name="poloha_titulek">Moje poloha</string>
+    <string name="poloha_nevyzadana">Přibližnou polohu můžete povolit dobrovolně.</string>
+    <string name="poloha_zjistit">Zjistit moji polohu</string>
+    <string name="poloha_odmitnuta">Přístup k poloze byl zamítnut. Můžete to zkusit znovu.</string>
+    <string name="poloha_vysvetleni">MeteoDeník použije přibližnou polohu k určení oblasti, ve které jste, aby vám později mohl nabídnout místní počasí. Přesnou polohu nepotřebuje a města si můžete dál vybírat ručně.</string>
+    <string name="poloha_pokracovat">Pokračovat k povolení</string>
+    <string name="poloha_bez_opravneni">Poloha byla opakovaně zamítnuta. Aplikace funguje dál bez ní: město vyberte ručně. Pokud chcete polohu povolit, otevřete Nastavení.</string>
+    <string name="otevrit_nastaveni">Otevřít nastavení</string>
+    <string name="poloha_povolena">Poloha je povolena</string>
+    <string name="poloha_souradnice">Jste na %1$.4f, %2$.4f</string>
+    <string name="poloha_nedostupna">Poslední známá poloha zatím není dostupná. V emulátoru zkuste nastavit polohu a obnovit ji.</string>
+    <string name="poloha_obnovit">Obnovit polohu</string>
+
+    <!-- 7. seznam a vizitka -->
+    <string name="mesta_titulek">Moje města</string>
+    <string name="mesto_pole_label">Název města</string>
+    <string name="mesto_pridat">Přidat</string>
+    <string name="mesto_teplota">%1$.1f °C</string>
+    <string name="mesta_prazdno">Zatím tu není žádné město. Přidejte první.</string>
+    <string name="mesto_duplikat">Toto město už v seznamu je.</string>
+    <string name="mesto_smazat_popis">Smazat město %1$s</string>
+    <string name="mesto_smazat">Smazat</string>
+    <string name="vizitka_email_popis">E-mail: %1$s</string>
+    <string name="vizitka_avatar_popis">Profilová fotografie: %1$s</string>
+    <string name="vizitka_sekce_titulek">Ukázka vizitkové karty (cvičení 7.1)</string>
+    <string name="vizitka_ukazka_jmeno">Alex Novák</string>
+    <string name="vizitka_ukazka_obor">Softwarové inženýrství – 2. ročník</string>
+    <string name="vizitka_ukazka_email">alex@example.com</string>
+
+    <plurals name="mesta_pocet">
+        <item quantity="one">%1$d město</item>
+        <item quantity="few">%1$d města</item>
+        <item quantity="many">%1$d města</item>
+        <item quantity="other">%1$d měst</item>
+    </plurals>
+
+    <!-- 7. bonusové obrazovky -->
+    <string name="mesto_obrazek_sekce">Město na obrázku</string>
+    <string name="detail_aktualni_teplota">Aktuální teplota</string>
+    <string name="detail_podrobnosti">Další údaje</string>
+    <string name="detail_vlhkost">Vlhkost</string>
+    <string name="detail_vitr">Vítr</string>
+    <string name="detail_tlak">Tlak</string>
+    <string name="detail_procenta">%1$d %%</string>
+    <string name="detail_kmh">%1$.1f km/h</string>
+    <string name="detail_hpa">%1$d hPa</string>
+    <string name="detail_neznamo">Neznámé</string>
+    <string name="detail_hodinova_predpoved">Hodinová předpověď</string>
+    <string name="detail_hodina">%1$02d:00</string>
+    <string name="detail_bez_predpovedi">Předpověď není k dispozici</string>
+    <string name="debug_pocet_mest">Počet měst: %1$d</string>
+    <string name="debug_teplota_pozdeji">Teplotu doplníme v lekci 11</string>
+
+    <!-- 8. stav, navigace a formulář -->
+    <string name="zpet">Zpět</string>
+    <string name="mesta_chyba_simulovana">Nepodařilo se načíst města (simulovaná chyba)</string>
+    <string name="mesta_zkusit_znovu">Zkusit znovu</string>
+    <string name="mesta_simulovat_chybu">Simulovat chybu</string>
+    <string name="mesta_formular">Nový záznam</string>
+    <string name="detail_mesto_nenalezeno">Město s tímto ID neexistuje</string>
+    <string name="teplota_fahrenheit">%1$.1f °F</string>
+    <string name="nastaveni_titulek">Nastavení</string>
+    <string name="nastaveni_jednotky">Jednotky teploty</string>
+    <string name="jednotka_c">Stupně Celsia (°C)</string>
+    <string name="jednotka_f">Stupně Fahrenheita (°F)</string>
+    <string name="pridani_titulek">Přidat město</string>
+    <string name="pridani_poznamka">Poznámka</string>
+    <string name="pridani_teplota">Teplota ve °C (nepovinné)</string>
+    <string name="pridani_spatna_teplota">Zadejte platnou teplotu</string>
+    <string name="pridani_ulozit">Uložit město</string>
+    <string name="debug_pocet_detailu">Otevřeno detailů: %1$d</string>
+    <string name="debug_nacist">Načíst</string>
+    <string name="debug_vymazat">Vymazat</string>
+    <string name="debug_detail_id">Detail města ID: %1$d</string>
+    <string name="sit_bez_pripojeni">Není dostupné připojení k internetu</string>
+    <string name="sit_server_neodpovida">Server neodpovídá, zkuste to znovu</string>
+    <string name="sit_prilis_mnoho_dotazu">Příliš mnoho požadavků, zkuste to později</string>
+    <string name="sit_chyba_pozadavku">Požadavek na server není správný</string>
+    <string name="sit_chyba_serveru">Server má dočasný problém</string>
+    <string name="sit_neplatna_odpoved">Server vrátil neplatná data</string>
+    <string name="sit_jina_chyba">Počasí se nepodařilo načíst</string>
+    <string name="pocasi_jasno">jasno</string>
+    <string name="pocasi_polojasno">polojasno</string>
+    <string name="pocasi_zatazeno">zataženo</string>
+    <string name="pocasi_mlha">mlha</string>
+    <string name="pocasi_mrholeni">mrholení</string>
+    <string name="pocasi_dest">déšť</string>
+    <string name="pocasi_snezeni">sněžení</string>
+    <string name="pocasi_prehanky">přeháňky</string>
+    <string name="pocasi_bourka">bouřka</string>
+    <string name="pocasi_neznamy">neznámé počasí</string>
+    <string name="pocasi_cas">Měření: %1$s</string>
+    <string name="hledani_nadpis">Hledat město</string>
+    <string name="hledani_zadejte">Název města</string>
+    <string name="hledani_nic">Žádné výsledky</string>
+    <string name="ovzdusi_nadpis">Kvalita ovzduší</string>
+    <string name="ovzdusi_dobra">dobrá kvalita</string>
+    <string name="ovzdusi_mirna">mírné znečištění</string>
+    <string name="ovzdusi_zhorsena">zhoršená kvalita</string>
+    <string name="ovzdusi_spatna">špatná kvalita</string>
+    <string name="ovzdusi_neznama">údaje nejsou dostupné</string>
+    <string name="ovzdusi_aqi">Index AQI: %1$s</string>
+    <string name="ovzdusi_pm25">PM2,5: %1$s µg/m³</string>
+    <string name="ovzdusi_zdroj">Zdroj: Open-Meteo / CAMS ENSEMBLE</string>
 </resources>

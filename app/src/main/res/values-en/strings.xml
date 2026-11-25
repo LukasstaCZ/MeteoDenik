@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weather Diary</string>
+    <string name="title_activity_detail_mesta">City details</string>
+    <string name="seznam_titulek">My cities</string>
+    <string name="seznam_titulek_pocet">My cities — %1$s</string>
+    <string name="mesto_polozka">%1$s — %2$.1f °C</string>
+    <string name="otevri_detail">Open details</string>
+    <string name="mesto_nezname">Unknown city</string>
+    <string name="sdilet_zaznam">Share record</string>
+    <string name="sdileny_text">%1$s: %2$.1f °C — saved in Weather Diary</string>
+    <string name="sdileny_text_bez_teploty">%1$s: temperature unavailable — saved in Weather Diary</string>
+    <string name="teplota_format">%1$.1f °C</string>
+    <string name="teplota_chybi">Temperature unavailable</string>
+    <string name="detail_souhrn">%1$s currently has %2$.1f °C</string>
+    <string name="poslat_zpravu">Add record</string>
+    <string name="zaznam_prijat">Record received: %1$s</string>
+
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d record</item>
+        <item quantity="other">%1$d records</item>
+    </plurals>
+
+    <string name="poloha_titulek">My location</string>
+    <string name="poloha_nevyzadana">You can optionally allow access to your approximate location.</string>
+    <string name="poloha_zjistit">Find my location</string>
+    <string name="poloha_odmitnuta">Location access was denied. You can try again.</string>
+    <string name="poloha_vysvetleni">Weather Diary uses your approximate location to identify the area you are in, so it can offer local weather in the future. Your precise location is not needed, and you can still choose a city manually.</string>
+    <string name="poloha_pokracovat">Continue to permission request</string>
+    <string name="poloha_bez_opravneni">Location access was denied repeatedly. The rest of the app still works: choose a city manually. To allow location access, open Settings.</string>
+    <string name="otevrit_nastaveni">Open settings</string>
+    <string name="poloha_povolena">Location permission granted</string>
+    <string name="poloha_souradnice">You are at %1$.4f, %2$.4f</string>
+    <string name="poloha_nedostupna">No last known location is available yet. Try setting a location in the emulator and refresh.</string>
+    <string name="poloha_obnovit">Refresh location</string>
+
+    <!-- 7. seznam a vizitka -->
+    <string name="mesta_titulek">My cities</string>
+    <string name="mesto_pole_label">City name</string>
+    <string name="mesto_pridat">Add</string>
+    <string name="mesto_teplota">%1$.1f °C</string>
+    <string name="mesta_prazdno">No cities yet. Add the first one.</string>
+    <string name="mesto_duplikat">This city is already on the list.</string>
+    <string name="mesto_smazat_popis">Delete city %1$s</string>
+    <string name="mesto_smazat">Delete</string>
+    <string name="vizitka_email_popis">Email: %1$s</string>
+    <string name="vizitka_avatar_popis">Profile avatar: %1$s</string>
+    <string name="vizitka_sekce_titulek">Business card example (exercise 7.1)</string>
+    <string name="vizitka_ukazka_jmeno">Alex Novák</string>
+    <string name="vizitka_ukazka_obor">Software Engineering – Year 2</string>
+    <string name="vizitka_ukazka_email">alex@example.com</string>
+
+    <plurals name="mesta_pocet">
+        <item quantity="one">%1$d city</item>
+        <item quantity="other">%1$d cities</item>
+    </plurals>
+
+    <!-- 7. bonus screens -->
+    <string name="mesto_obrazek_sekce">City picture</string>
+    <string name="detail_aktualni_teplota">Current temperature</string>
+    <string name="detail_podrobnosti">Weather details</string>
+    <string name="detail_vlhkost">Humidity</string>
+    <string name="detail_vitr">Wind</string>
+    <string name="detail_tlak">Pressure</string>
+    <string name="detail_procenta">%1$d %%</string>
+    <string name="detail_kmh">%1$.1f km/h</string>
+    <string name="detail_hpa">%1$d hPa</string>
+    <string name="detail_neznamo">Unknown</string>
+    <string name="detail_hodinova_predpoved">Hourly forecast</string>
+    <string name="detail_hodina">%1$02d:00</string>
+    <string name="detail_bez_predpovedi">No forecast available</string>
+    <string name="debug_pocet_mest">Cities: %1$d</string>
+    <string name="debug_teplota_pozdeji">Temperatures will be added in lesson 11</string>
+
+    <!-- 8. stav, navigace a formulář -->
+    <string name="zpet">Back</string>
+    <string name="mesta_chyba_simulovana">Unable to load cities (simulated error)</string>
+    <string name="mesta_zkusit_znovu">Try again</string>
+    <string name="mesta_simulovat_chybu">Simulate error</string>
+    <string name="mesta_formular">New entry</string>
+    <string name="detail_mesto_nenalezeno">No city found for this ID</string>
+    <string name="teplota_fahrenheit">%1$.1f °F</string>
+    <string name="nastaveni_titulek">Settings</string>
+    <string name="nastaveni_jednotky">Temperature units</string>
+    <string name="jednotka_c">Celsius (°C)</string>
+    <string name="jednotka_f">Fahrenheit (°F)</string>
+    <string name="pridani_titulek">Add city</string>
+    <string name="pridani_poznamka">Note</string>
+    <string name="pridani_teplota">Temperature in °C (optional)</string>
+    <string name="pridani_spatna_teplota">Enter a valid temperature</string>
+    <string name="pridani_ulozit">Save city</string>
+    <string name="debug_pocet_detailu">Opened details: %1$d</string>
+    <string name="debug_nacist">Load</string>
+    <string name="debug_vymazat">Clear</string>
+    <string name="debug_detail_id">City detail ID: %1$d</string>
+    <string name="sit_bez_pripojeni">No internet connection</string>
+    <string name="sit_server_neodpovida">Server timed out, try again</string>
+    <string name="sit_prilis_mnoho_dotazu">Too many requests, try again later</string>
+    <string name="sit_chyba_pozadavku">The server request is invalid</string>
+    <string name="sit_chyba_serveru">The server is temporarily unavailable</string>
+    <string name="sit_neplatna_odpoved">The server returned invalid data</string>
+    <string name="sit_jina_chyba">Could not load weather data</string>
+    <string name="pocasi_jasno">clear sky</string>
+    <string name="pocasi_polojasno">partly cloudy</string>
+    <string name="pocasi_zatazeno">overcast</string>
+    <string name="pocasi_mlha">fog</string>
+    <string name="pocasi_mrholeni">drizzle</string>
+    <string name="pocasi_dest">rain</string>
+    <string name="pocasi_snezeni">snow</string>
+    <string name="pocasi_prehanky">showers</string>
+    <string name="pocasi_bourka">thunderstorm</string>
+    <string name="pocasi_neznamy">unknown weather</string>
+    <string name="pocasi_cas">Observed: %1$s</string>
+    <string name="hledani_nadpis">Find a city</string>
+    <string name="hledani_zadejte">City name</string>
+    <string name="hledani_nic">No results</string>
+    <string name="ovzdusi_nadpis">Air quality</string>
+    <string name="ovzdusi_dobra">good air quality</string>
+    <string name="ovzdusi_mirna">moderate pollution</string>
+    <string name="ovzdusi_zhorsena">unhealthy for sensitive groups</string>
+    <string name="ovzdusi_spatna">poor air quality</string>
+    <string name="ovzdusi_neznama">data unavailable</string>
+    <string name="ovzdusi_aqi">AQI index: %1$s</string>
+    <string name="ovzdusi_pm25">PM2.5: %1$s µg/m³</string>
+    <string name="ovzdusi_zdroj">Source: Open-Meteo / CAMS ENSEMBLE</string>
+</resources>
