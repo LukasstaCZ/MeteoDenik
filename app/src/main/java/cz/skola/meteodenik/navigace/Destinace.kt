@@ -13,3 +13,6 @@ data object Nastaveni
 
 @Serializable
 data object PridatMesto
+
+@Serializable
+data object Hledani

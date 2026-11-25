@@ -8,6 +8,7 @@ import androidx.navigation.navDeepLink
 import cz.skola.meteodenik.data.MestaZdroj
 import cz.skola.meteodenik.model.Mesto
 import cz.skola.meteodenik.ui.MestaObrazovka
+import cz.skola.meteodenik.ui.hledani.HledaniObrazovka
 import cz.skola.meteodenik.ui.detail.DetailObrazovka
 import cz.skola.meteodenik.ui.nastaveni.NastaveniObrazovka
 import cz.skola.meteodenik.ui.pridani.PridatMestoObrazovka
@@ -32,6 +33,9 @@ fun MeteoDenikNavHost(onZapsatZaznam: (Mesto) -> Unit) {
                 onNastaveni = {
                     navController.navigate(Nastaveni) { launchSingleTop = true }
                 },
+                onHledani = {
+                    navController.navigate(Hledani) { launchSingleTop = true }
+                },
                 onPrejitNaPridani = {
                     navController.navigate(PridatMesto) { launchSingleTop = true }
                 }
@@ -44,6 +48,17 @@ fun MeteoDenikNavHost(onZapsatZaznam: (Mesto) -> Unit) {
         }
         composable<Nastaveni> {
             NastaveniObrazovka(onZpet = ::vratitSe)
+        }
+        composable<Hledani> {
+            HledaniObrazovka(
+                onZpet = ::vratitSe,
+                onMestoPridano = {
+                    navController.navigate(Seznam) {
+                        popUpTo<Seznam> { inclusive = false }
+                        launchSingleTop = true
+                    }
+                }
+            )
         }
         composable<PridatMesto> {
             PridatMestoObrazovka(

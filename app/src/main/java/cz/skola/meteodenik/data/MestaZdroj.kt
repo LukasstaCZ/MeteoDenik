@@ -8,13 +8,13 @@ import kotlinx.coroutines.flow.update
 
 enum class Jednotka { CELSIUS, FAHRENHEIT }
 
-// 8. společný zdroj měst a jednotek
 object MestaZdroj {
+    // 11. teploty už nepochází z ukázkových hodnot
     private val _mesta = MutableStateFlow(
         listOf(
-            Mesto(id = 1, nazev = "Praha", teplotaC = 21.5),
-            Mesto(id = 2, nazev = "Zlín", teplotaC = 21.4),
-            Mesto(id = 3, nazev = "Brno", teplotaC = 19.2)
+            Mesto(id = 1, nazev = "Praha", sirka = 50.0755, delka = 14.4378),
+            Mesto(id = 2, nazev = "Zlín", sirka = 49.2265, delka = 17.6683),
+            Mesto(id = 3, nazev = "Brno", sirka = 49.1951, delka = 16.6068)
         )
     )
     val mesta: StateFlow<List<Mesto>> = _mesta.asStateFlow()
@@ -28,14 +28,26 @@ object MestaZdroj {
         it.nazev.trim().equals(nazev.trim(), ignoreCase = true)
     }
 
-    fun pridej(nazev: String, teplotaC: Double? = null, poznamka: String? = null): Boolean {
+    fun pridej(
+        nazev: String,
+        teplotaC: Double? = null,
+        poznamka: String? = null,
+        sirka: Double? = null,
+        delka: Double? = null
+    ): Boolean {
         val ocisteny = nazev.trim()
         if (ocisteny.isEmpty() || existuje(ocisteny)) return false
         _mesta.update { seznam ->
             val noveId = (seznam.maxOfOrNull { it.id } ?: 0) + 1
-            seznam + Mesto(noveId, ocisteny, teplotaC, poznamka)
+            seznam + Mesto(noveId, ocisteny, teplotaC, poznamka, sirka, delka)
         }
         return true
+    }
+
+    fun nastavSouradnice(id: Int, sirka: Double, delka: Double) {
+        _mesta.update { seznam ->
+            seznam.map { if (it.id == id) it.copy(sirka = sirka, delka = delka) else it }
+        }
     }
 
     fun smaz(id: Int) {

@@ -27,6 +27,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -58,6 +59,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.skola.meteodenik.R
 import cz.skola.meteodenik.data.Jednotka
 import cz.skola.meteodenik.model.Mesto
+import cz.skola.meteodenik.model.MeteoZaznam
 import cz.skola.meteodenik.ui.mesta.MestaUiStav
 import cz.skola.meteodenik.ui.mesta.MestaUiState
 import cz.skola.meteodenik.ui.mesta.MestaViewModel
@@ -69,61 +71,52 @@ private val ukazkovaMesta = listOf(
     Mesto(id = 3, nazev = "Brno", teplotaC = 19.2)
 )
 
-// 8. viewmodel drží seznam, ui drží jen rozepsané pole
+// 11. seznam ukazuje data i během obnovování a při chybě
 @Composable
 fun MestaObrazovka(
     onOtevritMesto: (Int) -> Unit,
     onZapsatZaznam: (Mesto) -> Unit,
     onNastaveni: () -> Unit,
     onPrejitNaPridani: () -> Unit,
+    onHledani: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: MestaViewModel = viewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
-    val rezim by viewModel.obrazovkaStav.collectAsStateWithLifecycle()
-
-    // 8. saveable stačí pro rozepsaný text a hlášku formuláře
     var novyNazev by rememberSaveable { mutableStateOf("") }
     var jeDuplikat by rememberSaveable { mutableStateOf(false) }
 
-    // 8. novou variantu musí when povinně ošetřit
-    when (val aktualni = rezim) {
-        MestaUiStav.Nacitam -> NacitaniObsah(modifier)
-        is MestaUiStav.Chyba -> ChybaObsah(
-            hlaska = aktualni.hlaska,
-            onZkusitZnovu = viewModel::zkusitZnovu,
-            modifier = modifier
-        )
-        is MestaUiStav.Hotovo -> HotovoObsah(
-            stav = stav,
-            mesta = aktualni.mesta,
-            novyNazev = novyNazev,
-            jeChyba = jeDuplikat,
-            onNovyNazevChange = {
-                novyNazev = it
+    HotovoObsah(
+        stav = stav,
+        mesta = stav.mesta,
+        novyNazev = novyNazev,
+        jeChyba = jeDuplikat,
+        onNovyNazevChange = {
+            novyNazev = it
+            jeDuplikat = false
+        },
+        onPridatMesto = {
+            if (viewModel.pridejMesto(novyNazev)) {
+                novyNazev = ""
                 jeDuplikat = false
-            },
-            onPridatMesto = {
-                if (viewModel.pridejMesto(novyNazev)) {
-                    novyNazev = ""
-                    jeDuplikat = false
-                } else if (novyNazev.isNotBlank()) {
-                    jeDuplikat = true
-                }
-            },
-            onOtevritMesto = { mesto ->
-                viewModel.vyberMesto(mesto.id)
-                onOtevritMesto(mesto.id)
-            },
-            onSmazatMesto = viewModel::smazMesto,
-            onZapsatZaznam = { aktualni.mesta.firstOrNull()?.let(onZapsatZaznam) },
-            onNastaveni = onNastaveni,
-            onPrejitNaPridani = onPrejitNaPridani,
-            onSimulovatChybu = viewModel::simulovatChybu,
-            modifier = modifier,
-            dalsiObsah = { UkazkyPredchozichLekci() }
-        )
-    }
+            } else if (novyNazev.isNotBlank()) {
+                jeDuplikat = true
+            }
+        },
+        onOtevritMesto = { mesto ->
+            viewModel.vyberMesto(mesto.id)
+            onOtevritMesto(mesto.id)
+        },
+        onSmazatMesto = viewModel::smazMesto,
+        onZapsatZaznam = { stav.mesta.firstOrNull()?.let(onZapsatZaznam) },
+        onNastaveni = onNastaveni,
+        onPrejitNaPridani = onPrejitNaPridani,
+        onHledani = onHledani,
+        onSimulovatChybu = viewModel::simulovatChybu,
+        onZkusitZnovu = viewModel::zkusitZnovu,
+        modifier = modifier,
+        dalsiObsah = { UkazkyPredchozichLekci(stav.pocasi[2]?.teplotaC) }
+    )
 }
 
 // 8. hotový seznam má vlastní obrazovku
@@ -140,12 +133,18 @@ private fun HotovoObsah(
     onZapsatZaznam: () -> Unit,
     onNastaveni: () -> Unit,
     onPrejitNaPridani: () -> Unit,
+    onHledani: () -> Unit = {},
+    onZkusitZnovu: () -> Unit = {},
     onSimulovatChybu: () -> Unit,
     modifier: Modifier = Modifier,
     dalsiObsah: @Composable () -> Unit = {}
 ) {
     MestaObsah(
         mesta = mesta,
+        pocasi = stav.pocasi,
+        nacitaSe = stav.nacitaSe,
+        chybaSite = stav.chyba?.textProUzivatele(),
+        onZkusitZnovu = onZkusitZnovu,
         novyNazev = novyNazev,
         jeChyba = jeChyba,
         onNovyNazevChange = onNovyNazevChange,
@@ -157,6 +156,7 @@ private fun HotovoObsah(
         jednotka = stav.jednotka,
         onNastaveni = onNastaveni,
         onPrejitNaPridani = onPrejitNaPridani,
+        onHledani = onHledani,
         onSimulovatChybu = onSimulovatChybu,
         dalsiObsah = dalsiObsah
     )
@@ -190,7 +190,7 @@ private fun ChybaObsah(
 }
 
 @Composable
-private fun UkazkyPredchozichLekci() {
+private fun UkazkyPredchozichLekci(teplotaZlin: Double?) {
     // 6. karta polohy
     PolohaKarta(modifier = Modifier.fillMaxWidth())
     // 7. vizitka
@@ -204,7 +204,7 @@ private fun UkazkyPredchozichLekci() {
     // 7. obrázková karta
     Text(stringResource(R.string.mesto_obrazek_sekce), style = MaterialTheme.typography.titleMedium)
     MestoObrazkovaKarta(
-        mesto = Mesto(4, "Zlín", 21.4),
+        mesto = Mesto(4, "Zlín", teplotaZlin),
         modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth()
     )
 }
@@ -225,7 +225,12 @@ fun MestaObsah(
     onNastaveni: () -> Unit = {},
     onPrejitNaPridani: () -> Unit = {},
     onSimulovatChybu: () -> Unit = {},
-    dalsiObsah: @Composable () -> Unit = {}
+    dalsiObsah: @Composable () -> Unit = {},
+    pocasi: Map<Int, MeteoZaznam> = emptyMap(),
+    nacitaSe: Boolean = false,
+    chybaSite: Int? = null,
+    onZkusitZnovu: () -> Unit = {},
+    onHledani: () -> Unit = {}
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -251,6 +256,26 @@ fun MestaObsah(
                 onNazevChange = onNovyNazevChange,
                 onPridat = onPridatMesto
             )
+            if (nacitaSe) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            if (chybaSite != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        stringResource(chybaSite),
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.weight(1f)
+                    )
+                    TextButton(onClick = onZkusitZnovu) {
+                        Text(stringResource(R.string.mesta_zkusit_znovu))
+                    }
+                }
+            }
+            TextButton(onClick = onHledani) {
+                Text(stringResource(R.string.hledani_nadpis))
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -271,6 +296,7 @@ fun MestaObsah(
             HorizontalDivider()
             MestaSeznam(
                 mesta = mesta,
+                pocasi = pocasi,
                 onOtevritMesto = onOtevritMesto,
                 onSmazatMesto = onSmazatMesto,
                 onZapsatZaznam = onZapsatZaznam,
@@ -340,7 +366,8 @@ fun MestaSeznam(
     onZapsatZaznam: () -> Unit,
     modifier: Modifier = Modifier,
     jednotka: Jednotka = Jednotka.CELSIUS,
-    dalsiObsah: @Composable () -> Unit = {}
+    dalsiObsah: @Composable () -> Unit = {},
+    pocasi: Map<Int, MeteoZaznam> = emptyMap()
 ) {
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
@@ -360,6 +387,7 @@ fun MestaSeznam(
         items(items = mesta, key = { it.id }) { mesto ->
             MestoKarta(
                 mesto = mesto,
+                zaznam = pocasi[mesto.id],
                 onOtevrit = { onOtevritMesto(mesto) },
                 onSmazat = { onSmazatMesto(mesto.id) },
                 jednotka = jednotka,
@@ -392,7 +420,8 @@ fun MestoKarta(
     onOtevrit: () -> Unit,
     onSmazat: () -> Unit,
     modifier: Modifier = Modifier,
-    jednotka: Jednotka = Jednotka.CELSIUS
+    jednotka: Jednotka = Jednotka.CELSIUS,
+    zaznam: MeteoZaznam? = null
 ) {
     Card(
         modifier = modifier.fillMaxWidth().clickable(onClick = onOtevrit),
@@ -422,10 +451,17 @@ fun MestoKarta(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    teplotaText(mesto.teplotaC, jednotka),
+                    teplotaText(zaznam?.teplotaC ?: mesto.teplotaC, jednotka),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                if (zaznam != null) {
+                    Text(
+                        stringResource(zaznam.stav.textProUzivatele()),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
             val popisSmazani = stringResource(R.string.mesto_smazat_popis, mesto.nazev)
             TextButton(
