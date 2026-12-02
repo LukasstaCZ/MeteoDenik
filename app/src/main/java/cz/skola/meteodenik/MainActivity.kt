@@ -10,10 +10,12 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.content.ContextCompat
 import cz.skola.meteodenik.navigace.MeteoDenikNavHost
+import dagger.hilt.android.AndroidEntryPoint
 import cz.skola.meteodenik.ui.theme.MeteoDenikTheme
 
 private const val TAG = "Cyklus"
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     // 5. zachytí uložený záznam
     private val zaznamReceiver = ZaznamUlozenReceiver { mesto ->

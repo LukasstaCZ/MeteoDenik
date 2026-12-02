@@ -23,9 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import cz.skola.meteodenik.R
-import cz.skola.meteodenik.data.MestaZdroj
 import cz.skola.meteodenik.model.NalezeneMesto
 import cz.skola.meteodenik.ui.textProUzivatele
 
@@ -34,7 +33,7 @@ import cz.skola.meteodenik.ui.textProUzivatele
 fun HledaniObrazovka(
     onZpet: () -> Unit,
     onMestoPridano: () -> Unit,
-    viewModel: HledaniViewModel = viewModel()
+    viewModel: HledaniViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
     val dotaz by viewModel.aktualniDotaz.collectAsStateWithLifecycle()
@@ -67,9 +66,7 @@ fun HledaniObrazovka(
                                 Text(listOfNotNull(mesto.kraj, mesto.zeme).joinToString(", "))
                             },
                             modifier = Modifier.fillMaxWidth().clickable {
-                                if (MestaZdroj.pridej(mesto.nazev, sirka = mesto.sirka, delka = mesto.delka)) {
-                                    onMestoPridano()
-                                }
+                                viewModel.pridejMesto(mesto, onMestoPridano)
                             }
                         )
                     }

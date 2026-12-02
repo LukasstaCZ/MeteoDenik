@@ -1,12 +1,8 @@
 package cz.skola.meteodenik
 
 import android.app.Application
-import cz.skola.meteodenik.data.remote.Sit
+import dagger.hilt.android.HiltAndroidApp
 
-class MeteoDenikApp : Application() {
-    override fun onCreate() {
-        super.onCreate()
-        // 11. disková cache potřebuje adresář aplikace
-        Sit.inicializuj(cacheDir)
-    }
-}
+// 12. hilt vytváří závislosti pro celou aplikaci
+@HiltAndroidApp
+class MeteoDenikApp : Application()

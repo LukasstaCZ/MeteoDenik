@@ -23,14 +23,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import cz.skola.meteodenik.R
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PridatMestoObrazovka(
-    onUlozit: (String, Double?, String) -> Boolean,
     onUlozeno: () -> Unit,
-    onZpet: () -> Unit
+    onZpet: () -> Unit,
+    viewModel: PridatMestoViewModel = hiltViewModel()
 ) {
+    val scope = rememberCoroutineScope()
     // 8. celý formulář se ukládá jako jeden objekt
     var koncept by rememberSaveable { mutableStateOf(RozepsanyZaznam()) }
     // 8. alternativa bez parcelize používá listSaver
@@ -90,10 +94,12 @@ fun PridatMestoObrazovka(
                     val teplota = textTeploty.toDoubleOrNull()
                     chybnaTeplota = textTeploty.isNotEmpty() && teplota == null
                     if (!chybnaTeplota) {
-                        if (onUlozit(koncept.nazev, teplota, koncept.poznamka)) {
-                            onUlozeno()
-                        } else {
-                            chybnyNazev = true
+                        scope.launch {
+                            if (viewModel.uloz(koncept.nazev, teplota, koncept.poznamka)) {
+                                onUlozeno()
+                            } else {
+                                chybnyNazev = true
+                            }
                         }
                     }
                 },

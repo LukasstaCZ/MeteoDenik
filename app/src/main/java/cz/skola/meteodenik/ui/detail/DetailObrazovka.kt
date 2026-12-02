@@ -22,9 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import cz.skola.meteodenik.R
-import cz.skola.meteodenik.data.MestaZdroj
 import cz.skola.meteodenik.ui.MestoDetailObsah
 import cz.skola.meteodenik.ui.SdiletTlacitko
 import cz.skola.meteodenik.ui.textProUzivatele
@@ -32,9 +31,8 @@ import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DetailObrazovka(onZpet: () -> Unit, viewModel: DetailViewModel = viewModel()) {
+fun DetailObrazovka(onZpet: () -> Unit, viewModel: DetailViewModel = hiltViewModel()) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
-    val jednotka by MestaZdroj.jednotka.collectAsStateWithLifecycle()
     Scaffold(topBar = {
         TopAppBar(
             title = { Text(stringResource(R.string.title_activity_detail_mesta)) },
@@ -72,7 +70,7 @@ fun DetailObrazovka(onZpet: () -> Unit, viewModel: DetailViewModel = viewModel()
                     vitrKmh = stav.pocasi?.rychlostVetruKmH,
                     tlakHpa = stav.pocasi?.tlakHpa?.toInt(),
                     predpoved = emptyList(),
-                    jednotka = jednotka,
+                    jednotka = stav.jednotka,
                     modifier = Modifier.weight(1f)
                 )
                 // 11. údaje ovzduší pochází z dalšího veřejného api

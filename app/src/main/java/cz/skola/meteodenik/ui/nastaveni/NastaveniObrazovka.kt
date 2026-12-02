@@ -21,12 +21,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cz.skola.meteodenik.R
 import cz.skola.meteodenik.data.Jednotka
-import cz.skola.meteodenik.data.MestaZdroj
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NastaveniObrazovka(onZpet: () -> Unit) {
-    val jednotka by MestaZdroj.jednotka.collectAsStateWithLifecycle()
+fun NastaveniObrazovka(onZpet: () -> Unit, viewModel: NastaveniViewModel = hiltViewModel()) {
+    val jednotka by viewModel.jednotka.collectAsStateWithLifecycle()
     Scaffold(topBar = {
         TopAppBar(
             title = { Text(stringResource(R.string.nastaveni_titulek)) },
@@ -44,13 +44,13 @@ fun NastaveniObrazovka(onZpet: () -> Unit) {
                 androidx.compose.foundation.layout.Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .selectable(selected = jednotka == volba) { MestaZdroj.nastavJednotku(volba) }
+                        .selectable(selected = jednotka == volba) { viewModel.nastavJednotku(volba) }
                         .padding(12.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     RadioButton(
                         selected = jednotka == volba,
-                        onClick = { MestaZdroj.nastavJednotku(volba) }
+                        onClick = { viewModel.nastavJednotku(volba) }
                     )
                     Text(
                         if (volba == Jednotka.CELSIUS) stringResource(R.string.jednotka_c)

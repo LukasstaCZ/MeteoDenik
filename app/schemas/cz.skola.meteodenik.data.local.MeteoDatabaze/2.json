@@ -1,0 +1,204 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "750305978515299df7a29b679b5ea54a",
+    "entities": [
+      {
+        "tableName": "mesta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `nazev` TEXT NOT NULL, `teplotaC` REAL, `poznamka` TEXT, `sirka` REAL, `delka` REAL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nazev",
+            "columnName": "nazev",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teplotaC",
+            "columnName": "teplotaC",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "poznamka",
+            "columnName": "poznamka",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sirka",
+            "columnName": "sirka",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "delka",
+            "columnName": "delka",
+            "affinity": "REAL"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_mesta_nazev",
+            "unique": true,
+            "columnNames": [
+              "nazev"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_mesta_nazev` ON `${TABLE_NAME}` (`nazev`)"
+          }
+        ]
+      },
+      {
+        "tableName": "zaznamy",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `mestoId` INTEGER NOT NULL, `cas` TEXT NOT NULL, `teplotaC` REAL NOT NULL, `vlhkostProcent` INTEGER NOT NULL, `rychlostVetruKmH` REAL NOT NULL, `tlakHpa` REAL, `stav` TEXT NOT NULL, `zdroj` TEXT NOT NULL DEFAULT 'Open-Meteo', FOREIGN KEY(`mestoId`) REFERENCES `mesta`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mestoId",
+            "columnName": "mestoId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cas",
+            "columnName": "cas",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teplotaC",
+            "columnName": "teplotaC",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "vlhkostProcent",
+            "columnName": "vlhkostProcent",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rychlostVetruKmH",
+            "columnName": "rychlostVetruKmH",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tlakHpa",
+            "columnName": "tlakHpa",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "stav",
+            "columnName": "stav",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zdroj",
+            "columnName": "zdroj",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'Open-Meteo'"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_zaznamy_mestoId",
+            "unique": false,
+            "columnNames": [
+              "mestoId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_zaznamy_mestoId` ON `${TABLE_NAME}` (`mestoId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "mesta",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "mestoId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "ovzdusi",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`mestoId` INTEGER NOT NULL, `indexAqi` INTEGER, `pm25` REAL, `pm10` REAL, PRIMARY KEY(`mestoId`), FOREIGN KEY(`mestoId`) REFERENCES `mesta`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "mestoId",
+            "columnName": "mestoId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "indexAqi",
+            "columnName": "indexAqi",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "pm25",
+            "columnName": "pm25",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "pm10",
+            "columnName": "pm10",
+            "affinity": "REAL"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "mestoId"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "mesta",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "mestoId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '750305978515299df7a29b679b5ea54a')"
+    ]
+  }
+}

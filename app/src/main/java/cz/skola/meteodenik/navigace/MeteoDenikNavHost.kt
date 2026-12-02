@@ -5,7 +5,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navDeepLink
-import cz.skola.meteodenik.data.MestaZdroj
 import cz.skola.meteodenik.model.Mesto
 import cz.skola.meteodenik.ui.MestaObrazovka
 import cz.skola.meteodenik.ui.hledani.HledaniObrazovka
@@ -62,9 +61,6 @@ fun MeteoDenikNavHost(onZapsatZaznam: (Mesto) -> Unit) {
         }
         composable<PridatMesto> {
             PridatMestoObrazovka(
-                onUlozit = { nazev, teplota, poznamka ->
-                    MestaZdroj.pridej(nazev, teplota, poznamka)
-                },
                 onUlozeno = {
                     // 8. po uložení se přidání odstraní ze zásobníku
                     navController.navigate(Seznam) {

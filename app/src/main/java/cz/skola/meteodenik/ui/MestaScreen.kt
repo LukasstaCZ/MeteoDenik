@@ -55,7 +55,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import cz.skola.meteodenik.R
 import cz.skola.meteodenik.data.Jednotka
 import cz.skola.meteodenik.model.Mesto
@@ -80,7 +80,7 @@ fun MestaObrazovka(
     onPrejitNaPridani: () -> Unit,
     onHledani: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: MestaViewModel = viewModel()
+    viewModel: MestaViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
     var novyNazev by rememberSaveable { mutableStateOf("") }
@@ -96,11 +96,13 @@ fun MestaObrazovka(
             jeDuplikat = false
         },
         onPridatMesto = {
-            if (viewModel.pridejMesto(novyNazev)) {
-                novyNazev = ""
-                jeDuplikat = false
-            } else if (novyNazev.isNotBlank()) {
-                jeDuplikat = true
+            viewModel.pridejMesto(novyNazev) { uspech ->
+                if (uspech) {
+                    novyNazev = ""
+                    jeDuplikat = false
+                } else if (novyNazev.isNotBlank()) {
+                    jeDuplikat = true
+                }
             }
         },
         onOtevritMesto = { mesto ->
