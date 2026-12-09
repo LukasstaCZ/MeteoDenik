@@ -52,14 +52,14 @@ fun HledaniObrazovka(
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
             )
-            if (stav.nacitaSe) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (stav.hledaSe) LinearProgressIndicator(Modifier.fillMaxWidth())
             if (stav.chyba != null) Text(stringResource(stav.chyba!!.textProUzivatele()))
-            if (dotaz.trim().length >= 2 && stav.dotaz == dotaz.trim() && stav.nalezena.isEmpty() && stav.chyba == null) {
+            if (dotaz.trim().length >= 2 && stav.dotaz == dotaz.trim() && stav.navrhy.isEmpty() && stav.chyba == null) {
                 Text(stringResource(R.string.hledani_nic))
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (stav.dotaz == dotaz.trim() && dotaz.trim().length >= 2) {
-                    items(stav.nalezena, key = { it.id }) { mesto ->
+                    items(stav.navrhy, key = { it.id }) { mesto ->
                         ListItem(
                             headlineContent = { Text(mesto.nazev) },
                             supportingContent = {

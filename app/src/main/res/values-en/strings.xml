@@ -123,4 +123,12 @@
     <string name="ovzdusi_aqi">AQI index: %1$s</string>
     <string name="ovzdusi_pm25">PM2.5: %1$s µg/m³</string>
     <string name="ovzdusi_zdroj">Source: Open-Meteo / CAMS ENSEMBLE</string>
+    <!-- 9. práce na pozadí -->
+    <string name="historie_nacist">Load history</string>
+    <string name="historie_chyba">Error: %1$s</string>
+    <string name="prace_naplanovat_pocasi">Schedule weather</string>
+    <string name="prace_obnovit_hned">Refresh now</string>
+    <string name="prace_naplanovat_historii">Schedule history</string>
+    <string name="prace_retezec">Worker chain</string>
+    <string name="prace_stav">Task status: %1$s</string>
 </resources>

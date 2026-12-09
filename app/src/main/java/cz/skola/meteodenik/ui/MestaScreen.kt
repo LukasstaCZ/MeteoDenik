@@ -60,6 +60,8 @@ import cz.skola.meteodenik.R
 import cz.skola.meteodenik.data.Jednotka
 import cz.skola.meteodenik.model.Mesto
 import cz.skola.meteodenik.model.MeteoZaznam
+import cz.skola.meteodenik.ui.mesta.HistorieSekce
+import cz.skola.meteodenik.ui.mesta.PozadiSekce
 import cz.skola.meteodenik.ui.mesta.MestaUiStav
 import cz.skola.meteodenik.ui.mesta.MestaUiState
 import cz.skola.meteodenik.ui.mesta.MestaViewModel
@@ -117,7 +119,8 @@ fun MestaObrazovka(
         onSimulovatChybu = viewModel::simulovatChybu,
         onZkusitZnovu = viewModel::zkusitZnovu,
         modifier = modifier,
-        dalsiObsah = { UkazkyPredchozichLekci(stav.pocasi[2]?.teplotaC) }
+        dalsiObsah = { UkazkyPredchozichLekci(stav.pocasi[2]?.teplotaC) },
+        horniObsah = { HistorieSekce(); PozadiSekce() }
     )
 }
 
@@ -139,7 +142,8 @@ private fun HotovoObsah(
     onZkusitZnovu: () -> Unit = {},
     onSimulovatChybu: () -> Unit,
     modifier: Modifier = Modifier,
-    dalsiObsah: @Composable () -> Unit = {}
+    dalsiObsah: @Composable () -> Unit = {},
+    horniObsah: @Composable () -> Unit = {}
 ) {
     MestaObsah(
         mesta = mesta,
@@ -160,7 +164,8 @@ private fun HotovoObsah(
         onPrejitNaPridani = onPrejitNaPridani,
         onHledani = onHledani,
         onSimulovatChybu = onSimulovatChybu,
-        dalsiObsah = dalsiObsah
+        dalsiObsah = dalsiObsah,
+        horniObsah = horniObsah
     )
 }
 
@@ -232,7 +237,8 @@ fun MestaObsah(
     nacitaSe: Boolean = false,
     chybaSite: Int? = null,
     onZkusitZnovu: () -> Unit = {},
-    onHledani: () -> Unit = {}
+    onHledani: () -> Unit = {},
+    horniObsah: @Composable () -> Unit = {}
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -252,6 +258,7 @@ fun MestaObsah(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Spacer(Modifier.height(4.dp))
+            horniObsah()
             PridatMestoRadek(
                 nazev = novyNazev,
                 jeChyba = jeChyba,
